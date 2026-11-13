@@ -2,6 +2,8 @@ import Link from "next/link"
 import { prisma } from "@/lib/prisma"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { SchemaRenderer } from "@/components/schema-renderer"
+import { createCertificateSchema } from "@/lib/schema"
 import { SELO_TIERS, SELO_STATUS_LABEL, isSeloVencido, type SeloStatus } from "@/lib/selo"
 
 export const dynamic = "force-dynamic"
@@ -46,6 +48,17 @@ export default async function VerificarSelo({ params }: { params: Promise<{ codi
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center px-4 py-8">
+      {valido && (
+        <SchemaRenderer
+          schema={createCertificateSchema({
+            companyName: certificado.company.name,
+            tierLabel: tier.label,
+            verifyCode: certificado.verifyCode,
+            issuedAt: certificado.issuedAt ? new Date(certificado.issuedAt) : null,
+            expiresAt: certificado.expiresAt ? new Date(certificado.expiresAt) : null,
+          })}
+        />
+      )}
       <Card className="w-full max-w-lg border-border/50">
         <CardHeader className="text-center">
           <div className="mb-4 text-4xl">{valido ? "🏅" : "⛩️"}</div>

@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Copy, Check, Loader2, Building2, Shield, Crown, Award } from "lucide-react"
 import { PIX_KEY } from "@/lib/pix"
 import { seloCheckoutSchema, SELO_TIERS, type SeloTier } from "@/lib/selo"
+import { trackSeloCheckout } from "@/lib/ga"
 
 type PixData = {
   pixPayload: string
@@ -58,6 +59,7 @@ export default function SeloCheckout() {
       }
 
       setPixData(data)
+      trackSeloCheckout(data.tier, data.value)
       setLoading(false)
       setStep("pix")
     } catch {

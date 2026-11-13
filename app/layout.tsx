@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next"
 import { Shippori_Mincho, Zen_Kaku_Gothic_New } from "next/font/google"
 import { Providers } from "./providers"
 import { SiteChrome } from "@/components/SiteChrome"
+import { SchemaRenderer } from "@/components/schema-renderer"
+import { createOrganizationSchema } from "@/lib/schema"
 import "./globals.css"
 
 const displayFont = Shippori_Mincho({
@@ -22,19 +24,15 @@ export const metadata: Metadata = {
   title: "Omotenashi Curso | A Arte Japonesa da Hospitalidade",
   description: "Transforme seu atendimento ao cliente com o curso Omotenashi. Aprenda a filosofia japonesa de hospitalidade excepcional para empresas e profissionais. +2.500 alunos, 150+ empresas.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://curso-omotenashi.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "Omotenashi Curso | A Arte Japonesa da Hospitalidade",
     description: "Transforme seu atendimento ao cliente com o curso Omotenashi. +2.500 alunos, 150+ empresas. Acesso vitalício, certificado reconhecido.",
     type: "website",
     locale: "pt_BR",
     siteName: "Omotenashi Curso",
-    url: "/",
     images: [
       {
-        url: "https://omotenashi.infinity-agency.online/og-image.jpg",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Omotenashi - A Arte Japonesa da Hospitalidade",
@@ -45,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Omotenashi Curso | A Arte Japonesa da Hospitalidade",
     description: "Transforme seu atendimento ao cliente com o curso Omotenashi. +2.500 alunos, 150+ empresas.",
-    images: ["https://omotenashi.infinity-agency.online/og-image.jpg"],
+    images: ["/og-image.jpg"],
   },
   icons: {
     icon: "/icon.svg",
@@ -75,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`dark ${displayFont.variable} ${sansFont.variable}`}>
       <body className="antialiased">
+        <SchemaRenderer schema={createOrganizationSchema()} />
         <Providers>
           <SiteChrome>{children}</SiteChrome>
         </Providers>

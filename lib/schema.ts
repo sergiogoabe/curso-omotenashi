@@ -1,87 +1,52 @@
 /**
- * JSON-LD Schema.org helpers para SEO
+ * JSON-LD (schema.org) para SEO.
+ * Todas as URLs derivam de NEXT_PUBLIC_APP_URL para não divergir do domínio publicado.
  */
 
-export interface OrganizationSchema {
-  "@context": "https://schema.org"
-  "@type": "Organization"
-  name: string
-  url: string
-  logo: string
-  description: string
-  sameAs: string[]
-}
+export const SITE_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "https://curso-omotenashi.vercel.app").replace(/\/+$/, "")
 
-export interface CertificateSchema {
-  "@context": "https://schema.org"
-  "@type": "Certificate"
-  name: string
-  issuer: {
-    "@type": "Organization"
-    name: string
-    url: string
-  }
-  recipient: {
-    "@type": "Person"
-    name: string
-    affiliation: {
-      "@type": "Organization"
-      name: string
-    }
-  }
-  dateIssued: string
-  dateExpires: string
-  credentialCategory: string
-  validationUrl: string
-}
+const ORGANIZATION_NAME = "Curso Omotenashi"
 
-export const createOrganizationSchema = (
-  name: string,
-  domain: string,
-  description: string
-): OrganizationSchema => ({
+export type JsonLd = Record<string, unknown>
+
+export const createOrganizationSchema = (): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "Organization",
-  name,
-  url: `https://${domain}`,
-  logo: `https://${domain}/logo.png`,
-  description,
-  sameAs: [
-    `https://www.linkedin.com/company/omotenashi`,
-    `https://www.instagram.com/omotenashi_br`,
-  ],
+  "@id": `${SITE_URL}/#organization`,
+  name: ORGANIZATION_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.svg`,
+  description: "A arte japonesa da hospitalidade aplicada ao atendimento brasileiro.",
 })
 
-export const createCertificateSchema = (
-  companyName: string,
-  companyDomain: string,
-  tier: string,
-  issuedAt: Date,
-  expiresAt: Date,
-  codigo: string
-): CertificateSchema => ({
+export const createCertificateSchema = (input: {
+  companyName: string
+  tierLabel: string
+  verifyCode: string
+  issuedAt: Date | null
+  expiresAt: Date | null
+}): JsonLd => ({
   "@context": "https://schema.org",
-  "@type": "Certificate",
-  name: `Certificação Omotenashi ${tier}`,
-  issuer: {
-    "@type": "Organization",
-    name: "Instituto Omotenashi",
-    url: "https://omotenashi.com.br",
-  },
-  recipient: {
-    "@type": "Person",
-    name: companyName,
-    affiliation: {
-      "@type": "Organization",
-      name: companyName,
-    },
-  },
-  dateIssued: issuedAt.toISOString().split('T')[0],
-  dateExpires: expiresAt.toISOString().split('T')[0],
-  credentialCategory: "Service Training",
-  validationUrl: `https://omotenashi.com.br/selo/verificar/${codigo}`,
+  "@type": "EducationalOccupationalCredential",
+  name: `${input.tierLabel} — Certificação Omotenashi`,
+  credentialCategory: "certificate",
+  identifier: input.verifyCode,
+  url: `${SITE_URL}/selo/verificar/${encodeURIComponent(input.verifyCode)}`,
+  recognizedBy: { "@id": `${SITE_URL}/#organization`, "@type": "Organization", name: ORGANIZATION_NAME, url: SITE_URL },
+  about: { "@type": "Organization", name: input.companyName },
+  ...(input.issuedAt ? { dateCreated: input.issuedAt.toISOString().slice(0, 10) } : {}),
+  ...(input.expiresAt ? { expires: input.expiresAt.toISOString().slice(0, 10) } : {}),
 })
 
-export const schemaToJson = (schema: any): string => {
-  return JSON.stringify(schema, null, 2)
-}
+/**
+ * Serializa para inserção em <script type="application/ld+json">.
+ * Escapa `<`, `>` e `&` para que dados vindos do banco (ex.: nome da empresa)
+ * não consigam fechar a tag e injetar HTML.
+ */
+export const serializeJsonLd = (schema: JsonLd): string =>
+  JSON.stringify(schema)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029")

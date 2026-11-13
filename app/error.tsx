@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import * as Sentry from '@sentry/nextjs'
 
 export default function Error({
   error,
@@ -10,8 +11,8 @@ export default function Error({
   reset: () => void
 }) {
   useEffect(() => {
-    // Log do erro para console em dev, Sentry em produção
     console.error('Error boundary caught:', error)
+    if (process.env.NEXT_PUBLIC_SENTRY_DSN) Sentry.captureException(error)
   }, [error])
 
   return (

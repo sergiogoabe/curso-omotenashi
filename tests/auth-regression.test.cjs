@@ -917,3 +917,22 @@ test('GET /api/enroll: matricula vencida nao e listada e nao concede acesso', as
   assert.equal(res.body.hasAccess, false)
   assert.equal(res.body.enrollments.length, 0)
 })
+
+test('providers: SessionProvider envolve a arvore (useSession depende dele)', () => {
+  const src = fs.readFileSync('app/providers.tsx', 'utf8')
+  assert.match(src, /import \{ SessionProvider \} from "next-auth\/react"/)
+  assert.match(src, /<SessionProvider>[\s\S]*\{children\}[\s\S]*<\/SessionProvider>/)
+})
+
+test('JSON-LD: nome vindo do banco nao consegue fechar a tag <script>', () => {
+  const { serializeJsonLd, createCertificateSchema } = load('lib/schema.ts', {}, { process: { env: { NEXT_PUBLIC_APP_URL: 'https://exemplo.test/' } } })
+  const json = serializeJsonLd(createCertificateSchema({
+    companyName: '</script><script>alert(1)</script>', tierLabel: 'Selo Ouro', verifyCode: 'OMO-ABCD-EFGH',
+    issuedAt: new Date('2026-01-02T12:00:00Z'), expiresAt: new Date('2027-01-02T12:00:00Z'),
+  }))
+  assert.doesNotMatch(json, /<|>/)
+  const parsed = JSON.parse(json)
+  assert.equal(parsed.about.name, '</script><script>alert(1)</script>')
+  assert.equal(parsed.url, 'https://exemplo.test/selo/verificar/OMO-ABCD-EFGH')
+  assert.equal(parsed.expires, '2027-01-02')
+})

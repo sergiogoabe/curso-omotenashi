@@ -1,46 +1,39 @@
 /**
- * Google Analytics - Event tracking
- * Carrega gtag.js dinamicamente
+ * Google Analytics 4 — helpers de eventos (client-side).
+ * Todas as funções são no-op sem NEXT_PUBLIC_GA_MEASUREMENT_ID ou fora do browser.
  */
 
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ''
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""
+
+type GtagParams = Record<string, unknown>
 
 declare global {
   interface Window {
-    dataLayer: Record<string, any>[]
-    gtag: (...args: any[]) => void
+    dataLayer?: unknown[]
+    gtag?: (...args: unknown[]) => void
   }
 }
 
-export const pageview = (url: string) => {
-  if (!GA_MEASUREMENT_ID) return
-  
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('config', GA_MEASUREMENT_ID, {
-      page_path: url,
-    })
-  }
+function gtag(...args: unknown[]) {
+  if (!GA_MEASUREMENT_ID || typeof window === "undefined" || !window.gtag) return
+  window.gtag(...args)
 }
 
-export const trackEvent = (
-  action: string,
-  category: string,
-  label: string,
-  value?: number
-) => {
-  if (!GA_MEASUREMENT_ID) return
-  
-  if (typeof window !== 'undefined' && window.gtag) {
-    window.gtag('event', action, {
-      event_category: category,
-      event_label: label,
-      value: value,
-    })
-  }
+export const pageview = (path: string) => {
+  gtag("event", "page_view", {
+    page_path: path,
+    page_location: typeof window !== "undefined" ? window.location.href : undefined,
+  })
 }
 
-// Eventos específicos para Omotenashi
-export const trackSeloCheckout = (tier: string) => trackEvent('view_item', 'seal', `checkout_${tier}`)
-export const trackSeloPurchase = (tier: string, value: number) => trackEvent('purchase', 'seal', `purchase_${tier}`, Math.round(value * 100))
-export const trackCourseEnroll = (lessonId: string) => trackEvent('view_item', 'course', `lesson_${lessonId}`)
-export const trackCertificateView = (codigo: string) => trackEvent('view_item', 'certificate', `verify_${codigo}`)
+export const trackEvent = (name: string, params: GtagParams = {}) => {
+  gtag("event", name, params)
+}
+
+// Eventos específicos do Omotenashi (nomes recomendados do GA4 quando aplicável)
+export const trackSeloCheckout = (tier: string, value: number) =>
+  trackEvent("begin_checkout", {
+    currency: "BRL",
+    value,
+    items: [{ item_id: `selo-${tier}`, item_name: `Selo Omotenashi ${tier}`, price: value, quantity: 1 }],
+  })

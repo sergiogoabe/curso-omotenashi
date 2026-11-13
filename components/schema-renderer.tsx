@@ -1,20 +1,6 @@
-import { CertificateSchema, createOrganizationSchema, schemaToJson } from '@/lib/schema'
+import { serializeJsonLd, type JsonLd } from "@/lib/schema"
 
-interface SchemaRendererProps {
-  schema: CertificateSchema | ReturnType<typeof createOrganizationSchema>
-}
-
-/**
- * Renderiza Schema JSON-LD como <script> tag
- * Deve estar no head ou próximo dele para máxima compatibilidade
- */
-export function SchemaRenderer({ schema }: SchemaRendererProps) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: schemaToJson(schema),
-      }}
-    />
-  )
+/** Renderiza JSON-LD como <script>; o conteúdo é escapado contra injeção de HTML. */
+export function SchemaRenderer({ schema }: { schema: JsonLd }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
 }
