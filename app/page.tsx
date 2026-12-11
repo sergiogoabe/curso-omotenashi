@@ -16,7 +16,7 @@ const testimonials = [
 ]
 
 const faqItems = [
-  { q: "Quanto tempo dura o curso?", a: "O curso tem aproximadamente 20 horas de conteúdo em vídeo, dividido em 5 módulos. Você pode assistir no seu ritmo." },
+  { q: "Quanto tempo dura o curso?", a: "O curso tem 35 aulas em vídeo, com mais de 9 horas de conteúdo, divididas em 9 categorias. Você pode assistir no seu ritmo." },
   { q: "Preciso de conhecimento prévio?", a: "Não. O curso começa dos fundamentos e avança gradualmente." },
   { q: "O certificado é válido?", a: "Sim, nosso certificado é reconhecido e pode ser usado para horas complementares." },
   { q: "Funciona para qualquer tipo de empresa?", a: "Sim. O Omotenashi é adaptável a qualquer segmento: hotelaria, varejo, serviços, saúde, educação, RH/Recursos Humanos (dinâmicas em grupo, treinamentos corporativos) e muito mais." },
@@ -356,7 +356,7 @@ export default function Home() {
                 </div>
                 <div className="space-y-3">
                   {[
-                    "Acesso completo ao curso (25 aulas)",
+                    "Acesso completo ao curso (35 aulas)",
                     "E-book 300+ páginas",
                     "Certificado de conclusão",
                     "Acesso vitalício",

@@ -17,7 +17,7 @@ const benefits = [
 
 const steps = [
   { num: "01", title: "Escolha o Plano", desc: "Individual ou corporativo. Empresas a partir de R$ 1.497." },
-  { num: "02", title: "Treine Sua Equipe", desc: "Acesso completo a 30 aulas sobre Omotenashi, 5S, Kaizen, Ikigai e mais." },
+  { num: "02", title: "Treine Sua Equipe", desc: "Acesso completo a 35 aulas sobre Omotenashi, 5S, Kaizen, Ikigai e mais." },
   { num: "03", title: "Seja Avaliado", desc: "Nossa equipe avalia a aplicação dos conceitos no seu negócio." },
   { num: "04", title: "Receba o Selo", desc: "Certificado digital + direito de uso do Selo Omotenashi em todos os canais." },
   { num: "05", title: "Renove Anualmente", desc: "Recertificação com novas aulas e auditoria de manutenção." },
@@ -31,7 +31,7 @@ const plans = [
     badge: "Até 30 func.",
     color: "border-zinc-500/30",
     features: [
-      "Acesso completo 30 aulas (1 ano)",
+      "Acesso completo 35 aulas (1 ano)",
       "Certificação para até 30 colaboradores",
       "Selo Omotenashi digital (PNG/SVG)",
       "Certificado corporativo",

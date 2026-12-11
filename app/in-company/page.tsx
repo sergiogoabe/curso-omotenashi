@@ -73,11 +73,11 @@ const plans = [
 const faq = [
   {
     q: "Como funciona o treinamento in-company?",
-    a: "Você contrata o Omotenashi para toda sua equipe. Cada colaborador acessa as 30 aulas, e-book e fórum pelo próprio login. Você acompanha o progresso de todos em um dashboard exclusivo da sua empresa.",
+    a: "Você contrata o Omotenashi para toda sua equipe. Cada colaborador acessa as 35 aulas, e-book e fórum pelo próprio login. Você acompanha o progresso de todos em um dashboard exclusivo da sua empresa.",
   },
   {
     q: "Quanto tempo dura o treinamento?",
-    a: "São 30 aulas em 8 categorias, com carga horária total de aproximadamente 40 horas. Cada colaborador pode fazer no próprio ritmo, com acesso vitalício ao conteúdo.",
+    a: "São 35 aulas em 9 categorias, com mais de 9 horas de vídeo, além do e-book. Cada colaborador pode fazer no próprio ritmo, com acesso vitalício ao conteúdo.",
   },
   {
     q: "Funciona para qualquer segmento?",
@@ -131,7 +131,7 @@ export default function InCompanyPage() {
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed">
               Treine todos os seus colaboradores com a arte japonesa da hospitalidade.
-              <strong className="text-foreground"> 30 aulas, dashboard corporativo, certificação e resultados comprovados</strong>
+              <strong className="text-foreground"> 35 aulas, dashboard corporativo, certificação e resultados comprovados</strong>
               {" "}— tudo online, no ritmo da sua equipe.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
@@ -203,7 +203,7 @@ export default function InCompanyPage() {
               <CardContent className="pt-6 text-center">
                 <Medal className="h-12 w-12 mx-auto mb-4 text-amber-400" />
                 <h3 className="text-xl font-semibold mb-2">Conteúdo Exclusivo</h3>
-                <p className="text-sm text-muted-foreground">30 aulas em 8 categorias, e-book com 13 capítulos e ferramentas japonesas como 5S, Kaizen, PDCA, Nemawashi — tudo aplicado ao atendimento.</p>
+                <p className="text-sm text-muted-foreground">35 aulas em 9 categorias, e-book com 13 capítulos e ferramentas japonesas como 5S, Kaizen, PDCA, Nemawashi — tudo aplicado ao atendimento.</p>
               </CardContent>
             </Card>
             <Card className="border-border/50 bg-card/50">

@@ -89,7 +89,7 @@ const faq = [
   },
   {
     q: "Funciona para agências de treinamento corporativo?",
-    a: "Perfeitamente. O Omotenashi é um treinamento de atendimento completo (30 aulas, e-book, certificação) que você pode incluir no seu portfólio de soluções para empresas.",
+    a: "Perfeitamente. O Omotenashi é um treinamento de atendimento completo (35 aulas, e-book, certificação) que você pode incluir no seu portfólio de soluções para empresas.",
   },
 ]
 
@@ -144,7 +144,7 @@ export default function RHPage() {
               <CardContent className="pt-6 text-center">
                 <Briefcase className="h-12 w-12 mx-auto mb-4 text-amber-400" />
                 <h3 className="text-xl font-semibold mb-2">Produto Pronto pra Revenda</h3>
-                <p className="text-sm text-muted-foreground">30 aulas, e-book, certificação e dashboard. Você não precisa criar nada — só cadastrar seus clientes e acompanhar.</p>
+                <p className="text-sm text-muted-foreground">35 aulas, e-book, certificação e dashboard. Você não precisa criar nada — só cadastrar seus clientes e acompanhar.</p>
               </CardContent>
             </Card>
             <Card className="border-border/50 bg-card/50">

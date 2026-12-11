@@ -39,7 +39,7 @@
 "🏆 Sua empresa merece o Selo Omotenashi
 A certificação em excelência no atendimento baseada na filosofia japonesa de hospitalidade.
 ✅ Até 50 colaboradores
-✅ 30 aulas completas
+✅ 35 aulas completas
 ✅ Selo digital + físico
 ✅ +47% NPS médio
 👉 Acesse: curso-omotenashi.vercel.app/selo
@@ -54,6 +54,6 @@ Empresas certificadas têm aumentado o NPS em até 47%.
 
 💬 WHATSAPP (para enviar para leads):
 "Olá! 🏆 A Infinity Agency está lançando o Selo Omotenashi — certificação em excelência no atendimento baseada na filosofia japonesa.
-Sua empresa pode treinar a equipe (30 aulas completas) e receber um selo exclusivo para usar na fachada, site e redes sociais.
+Sua empresa pode treinar a equipe (35 aulas completas) e receber um selo exclusivo para usar na fachada, site e redes sociais.
 🔥 A partir de R$ 1.497 para até 50 colaboradores.
 Quer saber mais? 👉 curso-omotenashi.vercel.app/selo"

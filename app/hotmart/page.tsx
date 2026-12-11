@@ -50,7 +50,7 @@ const bonuses = [
 ]
 
 const faq = [
-  { q: "Quanto tempo dura o curso?", a: "Cerca de 20 horas de conteúdo em vídeo, dividido em 6 módulos. Você assiste no seu ritmo, com acesso vitalício." },
+  { q: "Quanto tempo dura o curso?", a: "35 aulas em vídeo, com mais de 9 horas de conteúdo, divididas em 9 categorias. Você assiste no seu ritmo, com acesso vitalício." },
   { q: "Preciso de conhecimento prévio?", a: "Não. O curso começa dos fundamentos e avança gradualmente. Serve tanto para iniciantes quanto para profissionais experientes." },
   { q: "Como funciona o acesso?", a: "Assim que a compra for confirmada pela Hotmart, você recebe acesso imediato à plataforma com todo o conteúdo liberado." },
   { q: "Tem garantia?", a: "Sim. Você tem 7 dias de garantia incondicional. Se não gostar, devolvemos 100% do seu dinheiro." },
@@ -88,7 +88,7 @@ export default function HotmartPage() {
               </a>
             </div>
             <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground flex-wrap">
-              <span>✅ 20+ horas de conteúdo</span>
+              <span>✅ 9+ horas de vídeo</span>
               <span>•</span>
               <span>📚 E-book 300+ páginas</span>
               <span>•</span>
@@ -148,7 +148,7 @@ export default function HotmartPage() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-display font-bold mb-4">Grade Curricular</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">6 módulos • 25 aulas • 20+ horas de conteúdo em vídeo</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">9 categorias • 35 aulas • 9+ horas de conteúdo em vídeo</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {modules.map((mod, i) => (
@@ -210,7 +210,7 @@ export default function HotmartPage() {
                 <p className="text-muted-foreground mb-6">ou 12x R$ 19,70</p>
                 <ul className="space-y-3 mb-8 text-left">
                   {[
-                    "Acesso completo ao curso (25 aulas)",
+                    "Acesso completo ao curso (35 aulas)",
                     "E-book 300+ páginas",
                     "Certificado de conclusão",
                     "Acesso vitalício",
